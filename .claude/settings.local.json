@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:api.anthropic.com)",
+      "Bash(cp webfetch-1777092901751-iwtshs.bin design.tar.gz)",
+      "Bash(tar tzf:*)",
+      "Bash(tar xzf:*)",
+      "Bash(git init:*)",
+      "Bash(gh repo:*)",
+      "Bash(brew install:*)",
+      "Bash(gh auth:*)"
+    ]
+  }
+}

@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>マウントレーニア構文 — 現代人の詩的生存戦略</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700;800&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --moss:       #3d5a3e;
+  --moss-mid:   #4e7050;
+  --moss-light: #6b8f6c;
+  --cream:      #f5f0e8;
+  --cream-2:    #ede7d9;
+  --mist:       #b8c9b0;
+  --shadow:     #2a3d2b;
+  --rust:       #8b5e3c;
+  --sky:        #e0ead8;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Serif JP', serif;
+  background: var(--cream);
+  color: var(--shadow);
+  overflow-x: hidden;
+}
+
+/* ── UTILS ── */
+.eyebrow {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.4em;
+  color: var(--moss);
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.45em;
+  color: var(--moss);
+  text-transform: uppercase;
+  margin-bottom: 48px;
+}
+.rule::before, .rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--mist);
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  overflow: hidden;
+  padding: 80px 6vw;
+  gap: 40px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #dce8d4 0%, #e8f0e0 40%, #f0ead8 75%, #f5f0e8 100%);
+  z-index: 0;
+}
+
+/* layered mountain silhouettes */
+.hero-mtn {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-left {
+  position: relative;
+  z-index: 10;
+}
+
+.hero-kicker {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  color: var(--moss);
+  opacity: 0.65;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-kicker::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--moss);
+  opacity: 0.5;
+}
+
+.hero-title {
+  font-family: 'Shippori Mincho', serif;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 4.8vw, 4.2rem);
+  word-break: keep-all;
+  line-height: 1.12;
+  color: var(--moss);
+  margin-bottom: 10px;
+  text-shadow: 0 2px 24px rgba(61,90,62,0.12);
+}
+
+.hero-title em {
+  font-style: normal;
+  color: var(--shadow);
+  display: block;
+  font-size: 0.62em;
+  letter-spacing: 0.05em;
+  margin-top: 4px;
+}
+
+.hero-copy {
+  font-size: 0.92rem;
+  line-height: 2;
+  color: var(--shadow);
+  opacity: 0.75;
+  margin: 24px 0 36px;
+  max-width: 400px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  padding: 13px 30px;
+  border-radius: 40px;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: all 0.28s ease;
+  display: inline-block;
+}
+.btn-primary {
+  background: var(--moss);
+  color: var(--cream);
+  box-shadow: 0 4px 20px rgba(61,90,62,0.25);
+}
+.btn-primary:hover { background: var(--shadow); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(61,90,62,0.35); }
+.btn-outline {
+  background: transparent;
+  color: var(--moss);
+  border: 1.5px solid var(--moss);
+}
+.btn-outline:hover { background: var(--moss); color: var(--cream); }
+
+.hero-right {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.hero-img-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+}
+
+.hero-img-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 24px 60px rgba(61,90,62,0.18));
+  animation: floatImg 6s ease-in-out infinite;
+}
+
+@keyframes floatImg {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+
+.hero-badge {
+  position: absolute;
+  top: 10%;
+  right: -10px;
+  background: var(--moss);
+  color: var(--cream);
+  font-family: 'Shippori Mincho', serif;
+  font-size: 0.7rem;
+  line-height: 1.6;
+  padding: 12px 16px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(61,90,62,0.3);
+  transform: rotate(4deg);
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* ── WHAT IS ── */
+.what-section {
+  padding: 100px 6vw;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.what-card {
+  background: rgba(255,255,255,0.65);
+  border: 1px solid rgba(90,122,91,0.18);
+  border-radius: 20px;
+  padding: 52px 56px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 48px rgba(61,90,62,0.08);
+  position: relative;
+}
+
+.what-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(90,122,91,0.12) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.what-card h2 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.5rem;
+  color: var(--moss);
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.what-card p {
+  font-size: 0.97rem;
+  line-height: 2.05;
+  opacity: 0.85;
+}
+
+.what-card p + p { margin-top: 14px; }
+
+.proto-verse {
+  margin-top: 36px;
+  padding: 28px 36px;
+  background: rgba(61,90,62,0.055);
+  border-left: 3px solid var(--moss);
+  border-radius: 0 14px 14px 0;
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 2.1;
+  color: var(--shadow);
+}
+
+.proto-verse cite {
+  display: block;
+  font-style: normal;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  color: var(--moss);
+  margin-top: 14px;
+  opacity: 0.6;
+}
+
+/* ── ANATOMY ── */
+.anatomy-section {
+  background: linear-gradient(180deg, var(--cream) 0%, var(--sky) 30%, var(--sky) 70%, var(--cream) 100%);
+  padding: 100px 6vw;
+}
+
+.anatomy-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.anatomy-steps {
+  display: grid;
+  gap: 0;
+  position: relative;
+}
+
+.anatomy-steps::before {
+  content: '';
+  position: absolute;
+  left: 27px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--mist), transparent);
+}
+
+.anatomy-step {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 28px;
+  align-items: start;
+  padding: 28px 20px 28px 0;
+  border-bottom: 1px solid rgba(184,201,176,0.3);
+  transition: background 0.3s;
+  border-radius: 12px;
+  position: relative;
+}
+.anatomy-step:last-child { border-bottom: none; }
+.anatomy-step:hover { background: rgba(61,90,62,0.04); }
+
+.step-num {
+  width: 56px;
+  height: 56px;
+  background: var(--moss);
+  color: var(--cream);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  box-shadow: 0 4px 16px rgba(61,90,62,0.2);
+}
+
+.step-num .n { font-size: 1.1rem; font-family: 'Shippori Mincho', serif; }
+
+.step-body h3 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.1rem;
+  color: var(--moss);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.step-body p {
+  font-size: 0.86rem;
+  line-height: 1.9;
+  opacity: 0.75;
+}
+
+.step-tag {
+  display: inline-block;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  padding: 3px 10px;
+  background: rgba(61,90,62,0.1);
+  color: var(--moss);
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+/* ── EXAMPLES ── */
+.examples-section {
+  padding: 100px 6vw;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.examples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 22px;
+}
+
+.ex-card {
+  background: white;
+  border: 1px solid rgba(90,122,91,0.14);
+  border-radius: 18px;
+  padding: 32px 28px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+}
+
+.ex-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--moss), var(--moss-light));
+  border-radius: 18px 18px 0 0;
+}
+
+.ex-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(61,90,62,0.14);
+}
+
+.ex-num {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--cream);
+  background: var(--moss);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.ex-label {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--moss);
+  opacity: 0.7;
+  margin-bottom: 12px;
+}
+
+.ex-verse {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 0.9rem;
+  line-height: 2.1;
+  color: var(--shadow);
+}
+
+.ex-verse .highlight {
+  color: var(--moss);
+  font-weight: 700;
+}
+
+/* ── GENERATOR ── */
+.gen-section {
+  background: var(--moss);
+  padding: 100px 6vw;
+  position: relative;
+  overflow: hidden;
+}
+
+.gen-section::before {
+  content: '';
+  position: absolute;
+  top: -70px;
+  left: -5%;
+  width: 110%;
+  height: 140px;
+  background: var(--cream);
+  clip-path: ellipse(55% 100% at 50% 0%);
+}
+.gen-section::after {
+  content: '';
+  position: absolute;
+  bottom: -70px;
+  left: -5%;
+  width: 110%;
+  height: 140px;
+  background: var(--cream);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+
+.gen-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.gen-inner .rule { color: var(--mist); }
+.gen-inner .rule::before, .gen-inner .rule::after { background: rgba(184,201,176,0.25); }
+
+.gen-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  color: var(--cream);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.gen-subtitle {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.82rem;
+  color: var(--mist);
+  text-align: center;
+  margin-bottom: 48px;
+  line-height: 1.9;
+}
+
+.gen-form {
+  display: grid;
+  gap: 16px;
+}
+
+.gen-row {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.gen-label-num {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.6rem;
+  color: var(--mist);
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+.gen-label-num span { font-size: 1.1rem; font-family: 'Shippori Mincho', serif; color: var(--cream); }
+
+.gen-select, .gen-input {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.9rem;
+  color: var(--shadow);
+  background: rgba(255,255,255,0.95);
+  border: 1px solid rgba(90,122,91,0.2);
+  border-radius: 12px;
+  padding: 14px 18px;
+  width: 100%;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  line-height: 1.6;
+}
+
+.gen-select:focus, .gen-input:focus {
+  outline: none;
+  border-color: var(--moss);
+  box-shadow: 0 0 0 3px rgba(61,90,62,0.15);
+}
+
+.select-wrap {
+  position: relative;
+}
+.select-wrap::after {
+  content: '\203A';
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  color: var(--moss);
+  pointer-events: none;
+  font-size: 1rem;
+}
+
+.gen-output {
+  margin-top: 36px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: 40px 44px;
+  min-height: 120px;
+  position: relative;
+}
+
+.gen-verse {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+  color: var(--cream);
+  line-height: 2.3;
+  text-align: center;
+  letter-spacing: 0.04em;
+  white-space: pre-wrap;
+  transition: opacity 0.3s;
+}
+
+.gen-verse .part-1 { opacity: 0.7; }
+.gen-verse .part-2 { opacity: 0.85; }
+.gen-verse .part-3 { opacity: 0.7; }
+.gen-verse .part-4 { color: #90c090; font-weight: 700; }
+.gen-verse .part-5 { color: var(--mist); font-style: italic; }
+
+.gen-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.btn-ghost {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  padding: 11px 24px;
+  border-radius: 40px;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: transparent;
+  color: var(--cream);
+  transition: all 0.25s ease;
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.4); }
+
+.btn-copy {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  padding: 11px 24px;
+  border-radius: 40px;
+  cursor: pointer;
+  border: none;
+  background: var(--cream);
+  color: var(--moss);
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+.btn-copy:hover { background: white; transform: translateY(-2px); }
+.btn-copy.copied { background: #90c090; color: white; }
+
+/* ── CAUTION ── */
+.caution-section {
+  padding: 100px 6vw;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.caution-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+}
+
+.caution-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.83rem;
+  line-height: 1.85;
+  color: var(--shadow);
+  opacity: 0.8;
+  padding: 18px 20px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 14px;
+  border: 1px solid rgba(184,201,176,0.35);
+}
+
+.caution-icon {
+  color: var(--moss);
+  flex-shrink: 0;
+  font-size: 1rem;
+  margin-top: 2px;
+}
+
+/* ── CTA ── */
+.cta-section {
+  background: linear-gradient(135deg, var(--cream-2) 0%, #d8e8d0 100%);
+  padding: 120px 6vw;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section .deco-mtn {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0.07;
+}
+
+.cta-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+  font-weight: 800;
+  color: var(--moss);
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-body {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.9rem;
+  color: var(--shadow);
+  opacity: 0.65;
+  line-height: 2.1;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── HERO ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.hero-left > * {
+  animation: fadeUp 0.9s ease both;
+}
+.hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+.hero-left > *:nth-child(2) { animation-delay: 0.25s; }
+.hero-left > *:nth-child(3) { animation-delay: 0.4s; }
+.hero-left > *:nth-child(4) { animation-delay: 0.55s; }
+.hero-right { animation: fadeUp 1s ease 0.6s both; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 80px 5vw 40px;
+    text-align: center;
+  }
+  .hero-kicker { justify-content: center; }
+  .hero-copy { margin-left: auto; margin-right: auto; }
+  .hero-btns { justify-content: center; }
+  .hero-right { order: -1; }
+  .hero-badge { display: none; }
+  .what-card { padding: 36px 28px; }
+  .gen-output { padding: 28px 24px; }
+  .anatomy-steps::before { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+
+  <svg class="hero-mtn" viewBox="0 0 1440 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,220 L0,160 L160,100 L320,150 L480,60 L640,130 L800,70 L960,140 L1120,90 L1280,150 L1440,100 L1440,220Z" fill="#b8c9b0" opacity="0.28"/>
+    <path d="M0,220 L0,175 L200,120 L400,160 L600,90 L800,150 L1000,110 L1200,165 L1440,125 L1440,220Z" fill="#5a7a5b" opacity="0.22"/>
+    <path d="M0,220 L0,190 L300,155 L600,180 L900,160 L1200,185 L1440,165 L1440,220Z" fill="#3d5a3e" opacity="0.16"/>
+  </svg>
+
+  <div class="hero-left">
+    <p class="hero-kicker eyebrow">現代人の詩的生存戦略</p>
+    <h1 class="hero-title">
+      マウントレーニア<br>構文
+      <em>とはなにか</em>
+    </h1>
+    <p class="hero-copy">
+      惰性で手に取った一本の中に、<br>
+      現代社会への嘆きを詰め込む。<br>
+      五段構造で魂を南アルプスへ還す、<br>
+      現代人による現代人のための詩的形式。
+    </p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="#anatomy">構文を知る</a>
+      <a class="btn btn-outline" href="#generator">詩を作る</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <img src="sozai_transparent.png" alt="マウントレーニア 各種フレーバー">
+      <div class="hero-badge">コンビニの<br>文明と逃避<br>の結晶</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS -->
+<section class="what-section reveal" id="what">
+  <div class="rule">マウントレーニア構文とは</div>
+  <div class="what-card">
+    <h2>脳死と逃避と、ひとつの飲み物</h2>
+    <p>
+      本音をストレートに言わず、「惰性」「反射」「習慣」という無意識の行動と、コンビニで手に取るマウントレーニアを経由して、魂の底から絞り出した現代社会への嘆きを表現する詩的構文のことです。
+    </p>
+    <p>
+      まるで南アルプスのように遥か遠く、でも心の中では確実に存在する「ここではないどこか」へ逃げたいという衝動を、五段階の構造で静かに、しかし確実に伝えます。
+    </p>
+    <div class="proto-verse">
+      「何も無い　このコンビニで　脳死で手に取る　マウントレーニア　温泉行きたい」
+      <cite>── 作者不詳・現代詩集『残業三時間』より</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ANATOMY -->
+<section class="anatomy-section" id="anatomy">
+  <div class="anatomy-inner">
+    <div class="rule reveal">構文の五段構造</div>
+
+    <div class="anatomy-steps">
+
+      <div class="anatomy-step reveal">
+        <div class="step-num"><span class="n">①</span>批評</div>
+        <div class="step-body">
+          <span class="step-tag">VOID / CRITIQUE</span>
+          <h3>虚無・批評（現代社会への問い）</h3>
+          <p>「なんのために」「意味あるのか」「子供の夢なんだったっけな」など。根本的な問いを短く叩きつける。余韻が長いほど効果的。怒りより虚無を優先せよ。</p>
+        </div>
+      </div>
+
+      <div class="anatomy-step reveal">
+        <div class="step-num"><span class="n">②</span>情景</div>
+        <div class="step-body">
+          <span class="step-tag">SCENE</span>
+          <h3>日常の情景（リアルな場面描写）</h3>
+          <p>「蛍光灯の下で」「改札をくぐりながら」「土曜の朝から」。具体的であればあるほど共感が増す。普遍的な地獄を選ぶこと。読者の記憶に着火させる。</p>
+        </div>
+      </div>
+
+      <div class="anatomy-step reveal">
+        <div class="step-num"><span class="n">③</span>脳死</div>
+        <div class="step-body">
+          <span class="step-tag">BRAINDEAD VERB</span>
+          <h3>脳死動詞（意志の完全な不在）</h3>
+          <p>「惰性で」「反射で」「習慣で」「無意識に」。ここに意志が一ミリでも混入すると構文が崩壊する。感情を殺せ。これが構文の心臓部であり最難関。</p>
+        </div>
+      </div>
+
+      <div class="anatomy-step reveal">
+        <div class="step-num"><span class="n">④</span>飲料</div>
+        <div class="step-body">
+          <span class="step-tag">THE DRINK</span>
+          <h3>マウントレーニア（現代文明の結晶）</h3>
+          <p>コンビニで買えるカフェラッテ。逃げ場のなさと現代社会への帰属を同時に象徴する唯一の存在。代替不可。サントリーBOSSでは構文は成立しない。</p>
+        </div>
+      </div>
+
+      <div class="anatomy-step reveal">
+        <div class="step-num"><span class="n">⑤</span>逃避</div>
+        <div class="step-body">
+          <span class="step-tag">MOUNTAIN ESCAPE</span>
+          <h3>南アルプス系の山（魂の故郷への帰還）</h3>
+          <p>山は遠く、険しく、人が来ないほど良い。「消えたい」「朽ちたい」「還りたい」でグラデーションをつける。笊ヶ岳は最終奥義。高尾山は絶対不可。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXAMPLES -->
+<section class="examples-section" id="examples">
+  <div class="rule reveal">よくある例文</div>
+
+  <div class="examples-grid">
+
+    <div class="ex-card reveal">
+      <div class="ex-num">01</div>
+      <div class="ex-label">虚無で絶望を伝える</div>
+      <div class="ex-verse">
+        子供の夢　なんだったっけな<br>
+        レジで聞かれて<br>
+        <span class="highlight">マウントレーニア</span><br>
+        聖岳で朽ちたい
+      </div>
+    </div>
+
+    <div class="ex-card reveal">
+      <div class="ex-num">02</div>
+      <div class="ex-label">社会への怒りを逃がす</div>
+      <div class="ex-verse">
+        投票しても何も変わらないって<br>
+        学習した秋　惰性で<br>
+        <span class="highlight">マウントレーニア</span><br>
+        光岳まで歩いて消えたい
+      </div>
+    </div>
+
+    <div class="ex-card reveal">
+      <div class="ex-num">03</div>
+      <div class="ex-label">自己への諦めを包む</div>
+      <div class="ex-verse">
+        好きなことで生きていけるって<br>
+        誰が言ったんだ　無意識に<br>
+        <span class="highlight">マウントレーニア</span><br>
+        赤石岳に詫びたい
+      </div>
+    </div>
+
+    <div class="ex-card reveal">
+      <div class="ex-num">04</div>
+      <div class="ex-label">月曜の朝に</div>
+      <div class="ex-verse">
+        また月曜が来た<br>
+        なぜ生きているのか<br>
+        反射で<br>
+        <span class="highlight">マウントレーニア</span><br>
+        北岳山頂で還りたい
+      </div>
+    </div>
+
+    <div class="ex-card reveal">
+      <div class="ex-num">05</div>
+      <div class="ex-label">昇進を断念した日</div>
+      <div class="ex-verse">
+        管理職の打診を<br>
+        即断りした帰り道　習慣で<br>
+        <span class="highlight">マウントレーニア</span><br>
+        笊ヶ岳に消えたい
+      </div>
+    </div>
+
+    <div class="ex-card reveal">
+      <div class="ex-num">06</div>
+      <div class="ex-label">深夜残業の果てに</div>
+      <div class="ex-verse">
+        誰も読まない資料を<br>
+        三時間かけて直した夜明け<br>
+        脳死で<br>
+        <span class="highlight">マウントレーニア</span><br>
+        悪沢岳で眠りたい
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GENERATOR -->
+<section class="gen-section" id="generator">
+  <div class="gen-inner">
+    <div class="rule">あなたの詩を作る</div>
+    <h2 class="gen-title">構文ジェネレーター</h2>
+    <p class="gen-subtitle">五つのパーツを選んで、あなただけの虚無の詩を生成しよう。</p>
+
+    <div class="gen-form">
+
+      <div class="gen-row">
+        <div class="gen-label-num"><span>①</span>批評</div>
+        <div class="select-wrap">
+          <select class="gen-select" id="p1" onchange="updateVerse()">
+            <option value="何も無い">何も無い</option>
+            <option value="子供の夢　なんだったっけな">子供の夢　なんだったっけな</option>
+            <option value="また同じ夢を見てた">また同じ夢を見てた</option>
+            <option value="投票しても何も変わらないって学習した">投票しても何も変わらないって学習した</option>
+            <option value="好きなことで生きていけるって誰が言ったんだ">好きなことで生きていけるって誰が言ったんだ</option>
+            <option value="なんで生きているんだろう">なんで生きているんだろう</option>
+            <option value="物価だけが上がっていく">物価だけが上がっていく</option>
+            <option value="誰も読まない資料を三時間作った">誰も読まない資料を三時間作った</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="gen-row">
+        <div class="gen-label-num"><span>②</span>情景</div>
+        <div class="select-wrap">
+          <select class="gen-select" id="p2" onchange="updateVerse()">
+            <option value="このコンビニで">このコンビニで</option>
+            <option value="蛍光灯の下で">蛍光灯の下で</option>
+            <option value="改札を出たところで">改札を出たところで</option>
+            <option value="土曜の朝に">土曜の朝に</option>
+            <option value="レジで聞かれて">レジで聞かれて</option>
+            <option value="深夜の帰り道">深夜の帰り道</option>
+            <option value="給料明細を見て">給料明細を見て</option>
+            <option value="上司のSlackを読みながら">上司のSlackを読みながら</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="gen-row">
+        <div class="gen-label-num"><span>③</span>脳死</div>
+        <div class="select-wrap">
+          <select class="gen-select" id="p3" onchange="updateVerse()">
+            <option value="脳死で手に取る">脳死で手に取る</option>
+            <option value="惰性で買う">惰性で買う</option>
+            <option value="反射で選ぶ">反射で選ぶ</option>
+            <option value="習慣で掴む">習慣で掴む</option>
+            <option value="無意識に手が伸びる">無意識に手が伸びる</option>
+            <option value="なんとなく握りしめる">なんとなく握りしめる</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="gen-row">
+        <div class="gen-label-num"><span>④</span>飲料</div>
+        <div style="padding: 14px 18px; background: rgba(255,255,255,0.95); border-radius: 12px; font-family: 'Shippori Mincho', serif; font-size: 0.9rem; color: var(--moss); font-weight: 700; border: 1px solid rgba(90,122,91,0.2);">
+          マウントレーニア　（固定）
+        </div>
+      </div>
+
+      <div class="gen-row">
+        <div class="gen-label-num"><span>⑤</span>逃避</div>
+        <div class="select-wrap">
+          <select class="gen-select" id="p5" onchange="updateVerse()">
+            <option value="温泉行きたい">温泉行きたい</option>
+            <option value="北岳で消えたい">北岳で消えたい</option>
+            <option value="赤石岳に詫びたい">赤石岳に詫びたい</option>
+            <option value="聖岳で朽ちたい">聖岳で朽ちたい</option>
+            <option value="光岳まで歩いて消えたい">光岳まで歩いて消えたい</option>
+            <option value="悪沢岳で眠りたい">悪沢岳で眠りたい</option>
+            <option value="笊ヶ岳に消えたい">笊ヶ岳に消えたい</option>
+            <option value="荒川岳の岩陰に還りたい">荒川岳の岩陰に還りたい</option>
+            <option value="仙丈ヶ岳の雪渓で朽ちたい">仙丈ヶ岳の雪渓で朽ちたい</option>
+          </select>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="gen-output">
+      <div class="gen-verse" id="verse-output">
+
+      </div>
+    </div>
+
+    <div class="gen-actions">
+      <button class="btn-ghost" onclick="randomize()">ランダム生成</button>
+      <button class="btn-copy" id="copy-btn" onclick="copyVerse()">テキストをコピー</button>
+      <button class="btn-ghost" id="share-btn" onclick="shareToX()">𝕏 でシェアする</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- CAUTION -->
+<section class="caution-section">
+  <div class="rule reveal">使用上の注意</div>
+  <div class="caution-grid">
+    <div class="caution-item reveal">
+      <span class="caution-icon">✓</span>
+      <span>③の脳死動詞に意志が一ミリでも混入すると構文ではなく日記になります。</span>
+    </div>
+    <div class="caution-item reveal">
+      <span class="caution-icon">✓</span>
+      <span>山が近すぎると切実さが半減します。高尾山は絶対不可。</span>
+    </div>
+    <div class="caution-item reveal">
+      <span class="caution-icon">✓</span>
+      <span>怒りが強すぎると構文が崩壊します。虚無をベースに保つこと。</span>
+    </div>
+    <div class="caution-item reveal">
+      <span class="caution-icon">✓</span>
+      <span>「消えたい」の連発は逆に軽くなります。言葉にグラデーションを。</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <svg class="deco-mtn" viewBox="0 0 1440 200" preserveAspectRatio="none">
+    <path d="M0,200 L0,130 L200,60 L400,120 L600,20 L800,100 L1000,50 L1200,110 L1440,60 L1440,200Z" fill="#3d5a3e"/>
+  </svg>
+  <h2 class="cta-title reveal">あなたも虚無の詩人に</h2>
+  <p class="cta-body reveal">
+    社会に疲れたとき、また明日もコンビニへ行くあなたへ。<br>
+    脳死で手に取った一本の中に、きっと詩がある。
+  </p>
+  <div class="reveal">
+    <button class="btn btn-primary" id="otsukare-btn" onclick="otsukare(this)">おつかれさまです</button>
+  </div>
+</section>
+<canvas id="confetti-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;"></canvas>
+
+<script>
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.04) + 's';
+  observer.observe(el);
+});
+
+// ── GENERATOR ──
+function updateVerse() {
+  const p1 = document.getElementById('p1').value;
+  const p2 = document.getElementById('p2').value;
+  const p3 = document.getElementById('p3').value;
+  const p5 = document.getElementById('p5').value;
+
+  const el = document.getElementById('verse-output');
+  el.style.opacity = '0';
+  setTimeout(() => {
+    el.innerHTML = '<span class="part-1">' + p1 + '</span>\n<span class="part-2">' + p2 + '</span>\n<span class="part-3">' + p3 + '</span>\n<span class="part-4">マウントレーニア</span>\n<span class="part-5">' + p5 + '</span>';
+    el.style.opacity = '1';
+  }, 150);
+}
+
+function randomize() {
+  const selects = ['p1','p2','p3','p5'];
+  selects.forEach(id => {
+    const sel = document.getElementById(id);
+    const idx = Math.floor(Math.random() * sel.options.length);
+    sel.selectedIndex = idx;
+  });
+  updateVerse();
+}
+
+function copyVerse() {
+  const p1 = document.getElementById('p1').value;
+  const p2 = document.getElementById('p2').value;
+  const p3 = document.getElementById('p3').value;
+  const p5 = document.getElementById('p5').value;
+  const text = p1 + '\n' + p2 + '\n' + p3 + '\nマウントレーニア\n' + p5;
+
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = 'コピーしました ✓';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'テキストをコピー';
+      btn.classList.remove('copied');
+    }, 2200);
+  });
+}
+
+// ── SHARE TO X ──
+function shareToX() {
+  const p1 = document.getElementById('p1').value;
+  const p2 = document.getElementById('p2').value;
+  const p3 = document.getElementById('p3').value;
+  const p5 = document.getElementById('p5').value;
+  const text = p1 + '\n' + p2 + '\n' + p3 + '\nマウントレーニア\n' + p5 + '\n\n#マウントレーニア構文';
+  const url = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
+  window.open(url, '_blank');
+}
+
+// ── OTSUKARE CONFETTI (クラッカー演出) ──
+var _confettiFrame = null;
+var _confettiTimer = null;
+var _confettiWave2 = null;
+
+function otsukare(btnEl) {
+  var btn = document.getElementById('otsukare-btn');
+  btn.textContent = '☕ お疲れ様でした！';
+  btn.disabled = true;
+
+  // 前回のアニメーション・タイマーを確実にクリア
+  if (_confettiFrame) { cancelAnimationFrame(_confettiFrame); _confettiFrame = null; }
+  if (_confettiTimer) { clearTimeout(_confettiTimer); _confettiTimer = null; }
+  if (_confettiWave2) { clearTimeout(_confettiWave2); _confettiWave2 = null; }
+
+  _confettiTimer = setTimeout(function() {
+    btn.textContent = 'おつかれさまです';
+    btn.disabled = false;
+  }, 3500);
+
+  var canvas = document.getElementById('confetti-canvas');
+  var ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  // ボタンの位置を取得
+  var rect = btn.getBoundingClientRect();
+  var cx = rect.left + rect.width / 2;
+  var cy = rect.top + rect.height / 2;
+
+  var emojis = ['☕','🏔️','🌿','🍃','☕','🏔️','☕','🎊','✨'];
+
+  // クラッカー: ボタンから放射状に飛び散る
+  var particles = [];
+  for (var i = 0; i < 80; i++) {
+    var angle = (Math.PI * 2 * i / 80) + (Math.random() - 0.5) * 0.5;
+    var speed = 6 + Math.random() * 14;
+    particles.push({
+      x: cx, y: cy,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 3,
+      rot: Math.random() * 360,
+      rotV: (Math.random() - 0.5) * 14,
+      size: 18 + Math.random() * 26,
+      emoji: emojis[Math.floor(Math.random() * emojis.length)],
+      life: 1,
+      drag: 0.97 + Math.random() * 0.02
+    });
+  }
+
+  // 少し遅れて第2波 (左右からV字に飛ぶ)
+  _confettiWave2 = setTimeout(function() {
+    for (var side = -1; side <= 1; side += 2) {
+      for (var j = 0; j < 20; j++) {
+        var a = (side === -1 ? -Math.PI * 0.7 : -Math.PI * 0.3) + (Math.random() - 0.5) * 0.8;
+        var s = 8 + Math.random() * 10;
+        particles.push({
+          x: cx + side * 40, y: cy,
+          vx: Math.cos(a) * s,
+          vy: Math.sin(a) * s,
+          rot: Math.random() * 360,
+          rotV: (Math.random() - 0.5) * 12,
+          size: 16 + Math.random() * 20,
+          emoji: emojis[Math.floor(Math.random() * emojis.length)],
+          life: 1,
+          drag: 0.975
+        });
+      }
+    }
+  }, 150);
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    var alive = false;
+    for (var k = 0; k < particles.length; k++) {
+      var p = particles[k];
+      p.vx *= p.drag;
+      p.vy *= p.drag;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.35;
+      p.rot += p.rotV;
+      p.rotV *= 0.98;
+      p.life -= 0.01;
+      if (p.life > 0 && p.y < canvas.height + 80) {
+        alive = true;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(p.life * 1.5, 1));
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot * Math.PI / 180);
+        ctx.font = p.size + 'px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(p.emoji, 0, 0);
+        ctx.restore();
+      }
+    }
+    if (alive) {
+      _confettiFrame = requestAnimationFrame(draw);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      _confettiFrame = null;
+    }
+  }
+  draw();
+}
+
+// init
+updateVerse();
+</script>
+
+</body>
+</html>
